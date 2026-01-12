@@ -1,0 +1,17 @@
+Columns: ['temperature_celsius', 'feels_like_celsius', 'humidity', 'last_updated', 'location_name', 'region', 'wind_kph', 'pressure_mb', 'uv_index', 'cloud']
+Shape: (118298, 10)
+First 2 rows:
+   temperature_celsius  feels_like_celsius  humidity         last_updated location_name             region  wind_kph  pressure_mb  uv_index  cloud
+0                 17.8                17.8        66  2023-08-29 10:15:00       Kupwara  Jammu and Kashmir       3.6         1011         4     81
+1                 27.5                29.7        67  2023-08-29 10:45:00    Ashoknagar     Madhya Pradesh      20.5         1008         7     26
+Dtypes:
+temperature_celsius    float64
+feels_like_celsius     float64
+humidity                 int64
+last_updated            object
+location_name           object
+region                  object
+wind_kph               float64
+pressure_mb              int64
+uv_index                 int64
+cloud                    int64

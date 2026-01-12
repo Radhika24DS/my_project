@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Heatwave Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Heatwave Risk Tracker</h1>
+            <p>Advanced Meteorological Analysis System</p>
+        </header>
+
+        <main>
+            <!-- Predictor Section -->
+            <section class="predictor-section">
+                <div class="card input-panel">
+                    <h2>Weather Conditions</h2>
+                    <form id="predictForm">
+                        <div class="slider-group">
+                            <div class="label-row">
+                                <label>Temperature</label>
+                                <span id="tempVal">35°C</span>
+                            </div>
+                            <input type="range" id="temp" min="20" max="55" step="0.1" value="35">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="label-row">
+                                <label>Humidity</label>
+                                <span id="humVal">50%</span>
+                            </div>
+                            <input type="range" id="humidity" min="0" max="100" value="50">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="label-row">
+                                <label>Wind Speed</label>
+                                <span id="windVal">10 kph</span>
+                            </div>
+                            <input type="range" id="wind" min="0" max="60" value="10">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="label-row">
+                                <label>UV Index</label>
+                                <span id="uvVal">5</span>
+                            </div>
+                            <input type="range" id="uv" min="0" max="15" value="5">
+                        </div>
+
+                        <button type="submit" class="analyze-btn">
+                            <span>Analyze Risk</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card result-panel hidden" id="resultCard">
+                    <div class="risk-circle" id="riskCircle">
+                        <div class="risk-text">
+                            <span class="label">RISK LEVEL</span>
+                            <span class="value" id="riskLabel">--</span>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="metric-label">Heat Index</span>
+                            <span class="metric-value" id="heatIndex">--°C</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Probability</span>
+                            <span class="metric-value" id="probVal">--%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Geographic Analysis Section -->
+            <section class="geo-section" style="margin-bottom: 3rem;">
+                <h2>Geographic Impact</h2>
+                <div class="analytics-row">
+                    <!-- Box 1: Map -->
+                    <div class="card map-card">
+                        <h3>Heatwave Intensity Map</h3>
+                        <div id="indiaMap" class="map-container"></div>
+                    </div>
+
+                    <!-- Box 2: Leaderboard -->
+                    <div class="card chart-card">
+                        <h3>Hottest States (Leaderboard)</h3>
+                        <div class="chart-container leaderboard-container">
+                            <canvas id="topStatesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="analytics-section">
+                <h2>Historical Analysis</h2>
+
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <h3>Risk Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <h3>Temperature Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="tempChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
